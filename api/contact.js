@@ -151,8 +151,26 @@ module.exports = async (req, res) => {
     `,
   };
 
+  // Also save the lead in the TCR lead system, which lives on the main site and
+  // sends the customer's auto-reply. The email above is what counts as success:
+  // if the main site is slow or down, this is logged and the form still works.
+  const saved = fetch('https://tcrremoval.com/api/lead/', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      name: body.name, phone: body.phone, email: body.email, city: body.city, property: body.property,
+      service: body.service, message: body.message, gclid: body.gclid, clickType: body.clickType,
+    }),
+    signal: AbortSignal.timeout(8000),
+  }).then(
+    (r) => { if (!r.ok) console.error('Lead not saved, main site answered', r.status); },
+    (err) => console.error('Lead not saved:', err.message)
+  );
+
   try {
-    await transporter.sendMail(mailOptions);
+    // Wait for both even if the email fails, or the function can be frozen mid-save.
+    const [notified] = await Promise.allSettled([transporter.sendMail(mailOptions), saved]);
+    if (notified.status === 'rejected') throw notified.reason;
     return res.status(200).json({ ok: true });
   } catch (err) {
     console.error('Mail error:', err);
