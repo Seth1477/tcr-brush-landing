@@ -434,24 +434,6 @@
 
     /* ---- BEFORE / AFTER PROOF ---- */
 
-    .ba-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-      margin-top: 44px;
-    }
-
-    .ba-item {
-      position: relative;
-      border-radius: 12px;
-      overflow: hidden;
-      background: var(--card-bg);
-      border: 1px solid var(--light);
-      box-shadow: 0 4px 20px rgba(0,0,0,.08);
-    }
-
-    .ba-item img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
-
     .ba-tag {
       position: absolute;
       top: 14px;
@@ -468,16 +450,73 @@
     .ba-tag--before { background: rgba(0,0,0,.6); }
     .ba-tag--after  { background: rgba(46,92,40,.9); }
 
-    .ba-caption {
-      margin-top: 28px;
-      text-align: center;
-      font-size: 15px;
-      color: var(--muted);
+    /* Photos slide from before to after and back in the same frame */
+    .wipe-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 44px; }
+    .wipe__frame {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      border: 5px solid var(--white);
+      border-radius: 14px;
+      box-shadow: 0 16px 44px rgba(26,61,24,.28);
+      transition: transform .25s, box-shadow .25s;
     }
-    .ba-caption strong { color: var(--text); font-weight: 700; }
+    .wipe:hover .wipe__frame { transform: translateY(-6px); box-shadow: 0 24px 56px rgba(26,61,24,.36); }
+    .wipe__frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .wipe__after { position: absolute; inset: 0; animation: wipe 9s ease-in-out infinite; }
+    .wipe__tag { left: auto; right: 14px; }
+    .wipe:nth-child(2) .wipe__after { animation-delay: -7.5s; }
+    .wipe:nth-child(3) .wipe__after { animation-delay: -6s; }
+    @keyframes wipe {
+      0%, 22%  { clip-path: inset(0 0 0 100%); }
+      42%, 85% { clip-path: inset(0 0 0 0); }
+      100%     { clip-path: inset(0 0 0 100%); }
+    }
+    .wipe figcaption { margin-top: 16px; font-size: 15px; line-height: 1.5; color: var(--muted); }
+    .wipe figcaption strong { display: block; font-family: 'Barlow Condensed', sans-serif; font-size: 1.35rem; color: var(--text); }
 
-    @media (max-width: 700px) {
-      .ba-grid { grid-template-columns: 1fr; gap: 16px; }
+    @media (max-width: 800px) {
+      .wipe-grid { grid-template-columns: 1fr; gap: 34px; max-width: 460px; margin-left: auto; margin-right: auto; }
+    }
+
+    /* ---- MOVING REVIEWS STRIP (top of page) ---- */
+
+    .ticker { display: flex; align-items: center; height: 48px; background: var(--white); color: var(--text); font-size: 16px; overflow: hidden; }
+    .ticker__score { flex: none; display: flex; align-items: center; gap: 7px; height: 100%; padding: 0 18px; font-weight: 600; white-space: nowrap; box-shadow: 8px 0 14px -6px rgba(0,0,0,.25); position: relative; z-index: 1; }
+    .ticker__window { flex: 1; min-width: 0; overflow: hidden; }
+    .ticker__track { display: flex; width: max-content; white-space: nowrap; animation: ticker 62s linear infinite; }
+    .ticker__item { padding: 0 34px; }
+    .ticker__item .stars { margin-right: 8px; }
+    .ticker__window:hover .ticker__track, .ticker.is-paused .ticker__track { animation-play-state: paused; }
+    @keyframes ticker { to { transform: translateX(-50%); } }
+    .ticker__pause { flex: none; width: 44px; height: 100%; font-size: 11px; color: var(--muted); background: none; border: 0; cursor: pointer; }
+    @media (max-width: 640px) {
+      .ticker { height: 44px; font-size: 15px; }
+      .ticker__score { padding: 0 12px; }
+      .ticker__on, .ticker__score .stars { display: none; }
+      .ticker__track { animation-duration: 50s; }
+    }
+
+    /* ---- PHOTO BACKGROUNDS ---- */
+
+    .hero {
+      padding-bottom: 116px;
+      background: linear-gradient(100deg, rgba(18,42,16,.84) 0%, rgba(18,42,16,.6) 50%, rgba(18,42,16,.22) 100%), url(/images/trail-after.jpg) center 62% / cover;
+    }
+    .hero::before { display: none; }
+    .treeline { position: absolute; left: 0; bottom: -1px; width: 100%; height: 50px; fill: var(--green); }
+
+    .section--photo { background: linear-gradient(rgba(18,42,16,.84), rgba(18,42,16,.84)), url(/images/brush-before.jpg) center / cover; }
+    .section--photo .section__heading { color: var(--white); }
+    .section--photo .section__heading em { color: var(--mint); }
+    .section--photo .section__sub { color: rgba(255,255,255,.85); }
+    .section--photo .section__label { color: var(--mint); background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.25); }
+    .section--photo .step { border: 0; border-top: 5px solid var(--accent); }
+    .section--photo .step__num { background: var(--green); color: var(--white); }
+    .service-card { border-top: 5px solid var(--accent); }
+
+    @media (max-width: 980px) {
+      .hero { padding-bottom: 92px; background-image: linear-gradient(rgba(18,42,16,.74), rgba(18,42,16,.6)), url(/images/trail-after.jpg); }
     }
 
     /* ---- GOOGLE REVIEWS ---- */
@@ -670,9 +709,9 @@
     /* ---- CTA BAND ---- */
 
     .cta-band {
-      background: var(--green);
+      background: linear-gradient(rgba(26,61,24,.82), rgba(26,61,24,.82)), url(/images/brush-after.jpg) center / cover;
       color: var(--white);
-      padding: 76px 0;
+      padding: 96px 0;
       text-align: center;
     }
     .cta-band h2 { margin-bottom: 14px; }
@@ -732,6 +771,9 @@
         animation-duration: .01ms !important;
       }
       html { scroll-behavior: auto; }
+      .wipe__after { animation: none; clip-path: inset(0 0 0 50%); }
+      .ticker__track { animation: none; }
+      .ticker__window { overflow-x: auto; }
     }
   </style>
 </head>
@@ -752,6 +794,13 @@
     </div>
   </div>
 </header>
+
+<!-- ── GOOGLE REVIEWS STRIP: filled by script from the review cards in #reviews, so new reviews are only added there ── -->
+<div class="ticker" id="ticker">
+  <a href="#reviews" class="ticker__score"><svg class="g-mark" width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.8-2.1 5.1-4.4 6.700v5.500h7.100c4.200-3.800 6.600-9.500 6.600-16.200z"/><path fill="#34A853" d="M24 46c5.900 0 10.900-2 14.500-5.300l-7.100-5.500c-2 1.300-4.500 2.100-7.400 2.100-5.700 0-10.600-3.900-12.300-9.100H4.300v5.700C7.900 41.100 15.400 46 24 46z"/><path fill="#FBBC05" d="M11.700 28.200c-.4-1.300-.7-2.700-.7-4.200s.3-2.900.7-4.200v-5.700H4.300C2.900 17.100 2 20.400 2 24s.9 6.900 2.300 9.900l7.400-5.700z"/><path fill="#EA4335" d="M24 10.700c3.200 0 6.100 1.100 8.400 3.300l6.300-6.300C34.900 4.200 29.900 2 24 2 15.400 2 7.900 6.900 4.300 14.100l7.400 5.700c1.700-5.200 6.600-9.100 12.300-9.100z"/></svg><strong>5.0</strong><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><span class="ticker__on">Google Reviews</span></a>
+  <div class="ticker__window" aria-hidden="true"><div class="ticker__track"></div></div>
+  <button type="button" class="ticker__pause" aria-label="Pause moving reviews" hidden>❚❚</button>
+</div>
 
 <!-- ── HERO + ABOVE-THE-FOLD QUOTE FORM ───────────────────────── -->
 <section class="hero">
@@ -852,6 +901,7 @@
     </div>
 
   </div>
+  <svg class="treeline" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V46L10 15L21 43L34 21L47 44L55 8L63 42L76 23L89 46L96 13L104 50L116 14L129 44L137 14L146 45L153 32L160 46L171 12L182 44L193 15L205 47L213 33L221 47L234 22L247 45L256 13L266 49L277 8L288 50L299 6L311 46L322 33L334 50L344 19L354 48L365 19L377 49L386 13L396 46L407 32L418 42L426 7L434 49L445 22L456 50L470 28L485 47L494 27L503 45L511 19L519 45L533 14L547 44L559 19L572 47L582 34L592 47L600 32L609 42L619 14L630 45L638 16L647 44L658 20L670 42L677 17L685 43L696 29L708 47L715 16L722 46L734 10L746 48L754 15L762 45L776 15L790 44L801 18L812 44L824 24L836 42L848 7L861 49L870 17L880 47L891 24L903 43L917 12L931 48L941 9L951 42L958 7L966 44L975 25L984 42L998 24L1013 45L1025 7L1037 43L1052 15L1067 48L1077 21L1087 45L1097 20L1108 48L1122 7L1137 45L1150 20L1164 45L1177 32L1191 45L1205 12L1220 42V60Z"/></svg>
 </section>
 
 <!-- ── TRUST BAR ──────────────────────────────────────────────── -->
@@ -914,24 +964,48 @@
 </section>
 
 <!-- ── BEFORE / AFTER PROOF ───────────────────────────────────── -->
+<!-- The field picture is tagged AI-generated: keep its caption general, not as a TCR job, until Seth sends the original photos. -->
 <section class="section" id="proof">
   <div class="container text-center">
-    <span class="section__label">Real Results</span>
-    <h2 class="section__heading">Overgrown Yard.<br><em>Cleared To The Dirt.</em></h2>
-    <p class="section__sub">This is a real Edmonton-area property we cleared — wall-to-wall brush, shrubs, and waist-high growth taken right down to clean, usable ground.</p>
+    <span class="section__label">Before &amp; After</span>
+    <h2 class="section__heading">Overgrown Land.<br><em>Cleared To The Dirt.</em></h2>
+    <p class="section__sub">Watch each one go from overgrown to clean, usable ground.</p>
 
-    <div class="ba-grid">
-      <figure class="ba-item">
-        <span class="ba-tag ba-tag--before">Before</span>
-        <img src="/images/brush-before.jpg" alt="Overgrown Edmonton backyard filled with dense brush, shrubs and waist-high grass before clearing" width="1153" height="769" loading="lazy" decoding="async">
+    <div class="wipe-grid">
+      <figure class="wipe">
+        <div class="wipe__frame">
+          <img src="/images/brush-before.jpg" alt="Overgrown Edmonton backyard filled with dense brush, shrubs and waist-high grass before clearing" width="1153" height="769" loading="lazy" decoding="async">
+          <span class="ba-tag ba-tag--before">Before</span>
+          <div class="wipe__after">
+            <img src="/images/brush-after.jpg" alt="The same Edmonton backyard cleared down to open, usable ground" width="1600" height="1067" loading="lazy" decoding="async">
+            <span class="ba-tag ba-tag--after wipe__tag">After</span>
+          </div>
+        </div>
+        <figcaption><strong>Backyard</strong>A real Edmonton-area yard we cleared, with every bit of debris hauled off site.</figcaption>
       </figure>
-      <figure class="ba-item">
-        <span class="ba-tag ba-tag--after">After</span>
-        <img src="/images/brush-after.jpg" alt="The same Edmonton backyard cleared down to open, usable ground with all brush and debris hauled away" width="1600" height="1067" loading="lazy" decoding="async">
+      <figure class="wipe">
+        <div class="wipe__frame">
+          <img src="/images/trail-before.jpg" alt="Wooded trail blocked by fallen branches and long dead grass" width="504" height="630" loading="lazy" decoding="async">
+          <span class="ba-tag ba-tag--before">Before</span>
+          <div class="wipe__after">
+            <img src="/images/trail-after.jpg" alt="The same trail as a wide, clear path covered in wood chips" width="504" height="630" loading="lazy" decoding="async">
+            <span class="ba-tag ba-tag--after wipe__tag">After</span>
+          </div>
+        </div>
+        <figcaption><strong>Bush trail</strong>Deadfall and undergrowth opened up into a wide path, big trees left standing.</figcaption>
+      </figure>
+      <figure class="wipe">
+        <div class="wipe__frame">
+          <img src="/images/field-before.jpg" alt="Field edge covered in dense brush and saplings" width="604" height="755" loading="lazy" decoding="async">
+          <span class="ba-tag ba-tag--before">Before</span>
+          <div class="wipe__after">
+            <img src="/images/field-after.jpg" alt="The same field edge cleared to open, mulched ground" width="604" height="755" loading="lazy" decoding="async">
+            <span class="ba-tag ba-tag--after wipe__tag">After</span>
+          </div>
+        </div>
+        <figcaption><strong>Field edge</strong>The kind of change clearing can make where thick brush has crept into open land.</figcaption>
       </figure>
     </div>
-
-    <p class="ba-caption"><strong>Same yard, same fence line.</strong> Brush cut, cleared, and every bit of debris hauled off site.</p>
   </div>
 </section>
 
@@ -972,7 +1046,7 @@
 </section>
 
 <!-- ── PROCESS ────────────────────────────────────────────────── -->
-<section class="section" id="process">
+<section class="section section--photo" id="process">
   <div class="container">
     <span class="section__label">Our Process</span>
     <h2 class="section__heading">How It <em>Works</em></h2>
@@ -1114,6 +1188,40 @@
   </a>
   <a href="#quote" class="btn btn--white">Free Quote</a>
 </div>
+
+<script>
+  // ---- Reviews strip at the top: built from the review cards further down ----
+  (function reviewsStrip() {
+    const strip = document.getElementById('ticker');
+    const track = strip && strip.querySelector('.ticker__track');
+    const cards = document.querySelectorAll('#reviews .review');
+    if (!track || !cards.length) return;
+
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    for (let i = 0; i < (still ? 1 : 2); i++) {
+      cards.forEach(card => {
+        const item = document.createElement('span');
+        item.className = 'ticker__item';
+        const stars = document.createElement('span');
+        stars.className = 'stars';
+        stars.textContent = '★★★★★';
+        const name = document.createElement('strong');
+        name.textContent = card.querySelector('figcaption strong').textContent;
+        item.append(stars, '“' + card.querySelector('blockquote').textContent.trim() + '” ', name);
+        track.appendChild(item);
+      });
+    }
+    if (still) return;
+
+    const pause = strip.querySelector('.ticker__pause');
+    pause.hidden = false;
+    pause.addEventListener('click', () => {
+      const paused = strip.classList.toggle('is-paused');
+      pause.textContent = paused ? '▶' : '❚❚';
+      pause.setAttribute('aria-label', paused ? 'Play moving reviews' : 'Pause moving reviews');
+    });
+  })();
+</script>
 
 <script>
   // ---- Moving Google reviews banner ----
