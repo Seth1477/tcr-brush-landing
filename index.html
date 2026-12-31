@@ -482,11 +482,23 @@
 
     /* ---- GOOGLE REVIEWS ---- */
 
-    .section--reviews { padding-top: 0; }
+    .section--reviews { padding: 48px 0 44px; background: var(--offwhite); overflow: hidden; }
+    .section--reviews .section__heading { margin-bottom: 10px; }
     .stars { color: #e39a00; letter-spacing: 1px; white-space: nowrap; }
     .reviews__score { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 18px; }
-    .reviews__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 36px; }
-    .review { display: flex; flex-direction: column; background: var(--card-bg); border: 1px solid var(--light); border-radius: var(--radius); padding: 26px 26px 24px; }
+    /* Moving banner. The script at the bottom of the page copies the set of
+       reviews 3 times, so sliding by a quarter of the track loops seamlessly. */
+    .reviews__banner { margin-top: 28px; overflow-x: auto; }
+    .reviews__banner.is-moving {
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+    }
+    .reviews__track { display: flex; width: max-content; }
+    .is-moving .reviews__track { animation: reviews-slide 36s linear infinite; }
+    .is-moving:hover .reviews__track, .is-paused .reviews__track { animation-play-state: paused; }
+    @keyframes reviews-slide { to { transform: translateX(-25%); } }
+    .review { display: flex; flex-direction: column; flex: none; width: 400px; margin-right: 24px; background: var(--white); border: 1px solid var(--light); border-radius: var(--radius); padding: 26px 26px 24px; }
     .review .stars { font-size: 20px; line-height: 1; margin-bottom: 14px; }
     .review blockquote { margin-bottom: 18px; }
     .review figcaption { margin-top: auto; font-size: 14px; color: var(--muted); }
@@ -494,8 +506,11 @@
     .reviews__more { margin-top: 28px; text-align: center; }
     .reviews__link { font-size: 15px; font-weight: 600; color: var(--accent2); text-decoration: underline; }
 
-    @media (max-width: 900px) {
-      .reviews__grid { grid-template-columns: 1fr; }
+    .reviews__pause { margin-left: 18px; padding: 6px 0; font: inherit; font-size: 15px; font-weight: 600; color: var(--muted); background: none; border: 0; cursor: pointer; }
+
+    @media (max-width: 640px) {
+      .section--reviews { padding: 36px 0 32px; }
+      .review { width: 290px; margin-right: 16px; padding: 22px 20px 20px; font-size: 16px; }
     }
 
     /* ---- SERVICE CARDS ---- */
@@ -865,6 +880,39 @@
   </div>
 </div>
 
+<!-- GOOGLE REVIEWS: moving banner. Same reviews as tcrremoval.com. Add new ones as another <figure>. Wording is copied exactly from TCR's Google profile. -->
+<section class="section section--reviews" id="reviews">
+  <div class="container">
+    <div class="text-center">
+      <span class="section__label">Google Reviews</span>
+      <h2 class="section__heading">What Our <em>Customers Say</em></h2>
+      <p class="reviews__score"><svg class="g-mark" width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.8-2.1 5.1-4.4 6.700v5.500h7.100c4.200-3.800 6.600-9.500 6.600-16.200z"/><path fill="#34A853" d="M24 46c5.900 0 10.900-2 14.500-5.300l-7.100-5.500c-2 1.300-4.500 2.100-7.400 2.100-5.700 0-10.600-3.900-12.300-9.100H4.300v5.700C7.900 41.100 15.400 46 24 46z"/><path fill="#FBBC05" d="M11.700 28.200c-.4-1.300-.7-2.700-.7-4.200s.3-2.900.7-4.200v-5.700H4.300C2.900 17.100 2 20.400 2 24s.9 6.900 2.300 9.900l7.400-5.700z"/><path fill="#EA4335" d="M24 10.700c3.200 0 6.100 1.100 8.400 3.300l6.300-6.300C34.900 4.200 29.900 2 24 2 15.400 2 7.900 6.900 4.300 14.100l7.400 5.700c1.700-5.200 6.600-9.100 12.300-9.100z"/></svg> <strong>5.0</strong> <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span> on Google</p>
+    </div>
+  </div>
+  <div class="reviews__banner" id="reviewsBanner">
+    <div class="reviews__track">
+      <figure class="review">
+        <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+        <blockquote>Speedy response with quote. kept me up to date on eta and showed up on agreed upon date. cost was same as quote and they did an excellent job clearing all the brush, small trees and yard debris. Very professional crew.</blockquote>
+        <figcaption><strong>Kell H.</strong> Google review</figcaption>
+      </figure>
+      <figure class="review">
+        <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+        <blockquote>Had TCR do my fall yard clean-up in residential Edmonton. Fantastic service, efficient, good advice for next year, cleaned up the debris. Highly recommend this company.</blockquote>
+        <figcaption><strong>Lisa W.</strong> Google review</figcaption>
+      </figure>
+      <figure class="review">
+        <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+        <blockquote>Very responsive, and prompt, they were able to clean my mom’s overgrown yard and get it looking nice again</blockquote>
+        <figcaption><strong>Tinisha A.</strong> Google review</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="container">
+    <p class="reviews__more"><a href="https://www.google.com/maps?cid=17877124398939690631" target="_blank" rel="noopener" class="reviews__link">Read Them on Google</a><button type="button" class="reviews__pause" id="reviewsPause" hidden>Pause</button></p>
+  </div>
+</section>
+
 <!-- ── BEFORE / AFTER PROOF ───────────────────────────────────── -->
 <section class="section" id="proof">
   <div class="container text-center">
@@ -884,35 +932,6 @@
     </div>
 
     <p class="ba-caption"><strong>Same yard, same fence line.</strong> Brush cut, cleared, and every bit of debris hauled off site.</p>
-  </div>
-</section>
-
-<!-- GOOGLE REVIEWS: same block on every page. Wording is copied exactly from TCR's Google profile. -->
-<section class="section section--reviews" id="reviews">
-  <div class="container">
-    <div class="text-center">
-      <span class="section__label">Google Reviews</span>
-      <h2 class="section__heading">What Our <em>Customers Say</em></h2>
-      <p class="reviews__score"><svg class="g-mark" width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.8-2.1 5.1-4.4 6.700v5.500h7.100c4.200-3.800 6.600-9.500 6.600-16.200z"/><path fill="#34A853" d="M24 46c5.900 0 10.900-2 14.500-5.300l-7.100-5.500c-2 1.300-4.500 2.100-7.400 2.100-5.700 0-10.600-3.900-12.300-9.100H4.300v5.700C7.900 41.100 15.400 46 24 46z"/><path fill="#FBBC05" d="M11.700 28.200c-.4-1.300-.7-2.700-.7-4.200s.3-2.900.7-4.200v-5.700H4.300C2.900 17.100 2 20.400 2 24s.9 6.900 2.300 9.900l7.400-5.700z"/><path fill="#EA4335" d="M24 10.700c3.200 0 6.100 1.100 8.400 3.300l6.300-6.300C34.900 4.200 29.900 2 24 2 15.400 2 7.900 6.900 4.300 14.100l7.400 5.700c1.700-5.200 6.600-9.100 12.300-9.100z"/></svg> <strong>5.0</strong> <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span> on Google</p>
-    </div>
-    <div class="reviews__grid">
-      <figure class="review">
-        <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
-        <blockquote>Speedy response with quote. kept me up to date on eta and showed up on agreed upon date. cost was same as quote and they did an excellent job clearing all the brush, small trees and yard debris. Very professional crew.</blockquote>
-        <figcaption><strong>Kell H.</strong> Google review</figcaption>
-      </figure>
-      <figure class="review">
-        <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
-        <blockquote>Had TCR do my fall yard clean-up in residential Edmonton. Fantastic service, efficient, good advice for next year, cleaned up the debris. Highly recommend this company.</blockquote>
-        <figcaption><strong>Lisa W.</strong> Google review</figcaption>
-      </figure>
-      <figure class="review">
-        <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
-        <blockquote>Very responsive, and prompt, they were able to clean my mom’s overgrown yard and get it looking nice again</blockquote>
-        <figcaption><strong>Tinisha A.</strong> Google review</figcaption>
-      </figure>
-    </div>
-    <p class="reviews__more"><a href="https://www.google.com/maps?cid=17877124398939690631" target="_blank" rel="noopener" class="reviews__link">Read Them on Google</a></p>
   </div>
 </section>
 
@@ -1095,6 +1114,32 @@
   </a>
   <a href="#quote" class="btn btn--white">Free Quote</a>
 </div>
+
+<script>
+  // ---- Moving Google reviews banner ----
+  // Visitors who turn off motion on their device get a row they can swipe instead.
+  (function reviewsBanner() {
+    const banner = document.getElementById('reviewsBanner');
+    const pause = document.getElementById('reviewsPause');
+    if (!banner || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const track = banner.firstElementChild;
+    const originals = [...track.children];
+    for (let i = 0; i < 3; i++) {
+      originals.forEach(card => {
+        const copy = card.cloneNode(true);
+        copy.setAttribute('aria-hidden', 'true');
+        track.appendChild(copy);
+      });
+    }
+    banner.classList.add('is-moving');
+
+    pause.hidden = false;
+    pause.addEventListener('click', () => {
+      pause.textContent = banner.classList.toggle('is-paused') ? 'Play' : 'Pause';
+    });
+  })();
+</script>
 
 <script>
   // ---- Google Ads click attribution ----
