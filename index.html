@@ -91,7 +91,7 @@
 
     .container { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
 
-    .section { padding: 80px 0; background: var(--white); }
+    .section { padding: 64px 0; background: var(--white); }
     .section--light { background: var(--offwhite); }
     .section--dark { background: var(--green3); color: var(--white); }
 
@@ -401,7 +401,8 @@
       .hero__badge { margin-bottom: 14px; }
       .hero__sub { font-size: 1rem; margin-bottom: 22px; }
       .hero__ctas { gap: 10px; margin-bottom: 0; }
-      .hero__ctas .btn { width: 100%; }
+      .hero__ctas .btn, .cta-row .btn { width: 100%; }
+      .section { padding: 48px 0; }
       .hero__secondary { display: none; }
       .quote-card__body { padding: 20px 20px 24px; }
       .quote-card__head { padding: 18px 20px; }
@@ -451,8 +452,9 @@
     .ba-tag--after  { background: rgba(46,92,40,.9); }
 
     /* Photos slide from before to after and back in the same frame */
-    .wipe-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 40px; }
-    .wipe-grid--two { grid-template-columns: repeat(2, 1fr); max-width: 860px; margin-left: auto; margin-right: auto; }
+    .wipe-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 26px; margin-top: 32px; }
+    .wipe { grid-column: span 2; }
+    .wipe:nth-child(4) { grid-column: 2 / span 2; }
     .wipe__frame {
       position: relative;
       overflow: hidden;
@@ -468,6 +470,9 @@
     .wipe__tag { left: auto; right: 14px; }
     .wipe:nth-child(2) .wipe__after { animation-delay: -7.5s; }
     .wipe:nth-child(3) .wipe__after { animation-delay: -6s; }
+    .wipe:nth-child(4) .wipe__after { animation-delay: -4.5s; }
+    .wipe:nth-child(5) .wipe__after { animation-delay: -3s; }
+    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 40px; }
     @keyframes wipe {
       0%, 22%  { clip-path: inset(0 0 0 100%); }
       42%, 85% { clip-path: inset(0 0 0 0); }
@@ -529,7 +534,6 @@
     .section--photo .section__label { color: var(--mint); background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.25); }
     #process .step { border: 0; border-top: 5px solid var(--accent); }
     #process .step__num { background: var(--green); color: var(--white); }
-    .service-card { border-top: 5px solid var(--accent); }
 
     @media (max-width: 980px) {
       .hero { padding-bottom: 92px; background: rgba(18,42,16,.66); }
@@ -568,58 +572,13 @@
       .review { width: 290px; margin-right: 16px; padding: 22px 20px 20px; font-size: 16px; }
     }
 
-    /* ---- SERVICE CARDS ---- */
-
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 28px;
-      margin-top: 44px;
-    }
-
-    .service-card {
-      background: var(--white);
-      border: 1px solid var(--light);
-      border-radius: var(--radius);
-      padding: 32px 28px;
-      box-shadow: 0 2px 12px rgba(0,0,0,.06);
-      transition: transform .2s, box-shadow .2s;
-    }
-    .service-card:hover { transform: translateY(-4px); box-shadow: 0 10px 32px rgba(0,0,0,.1); }
-
-    .service-card h3 { margin-bottom: 10px; }
-    .service-card > p { font-size: 15px; color: var(--muted); margin-bottom: 18px; }
-
-    .svc-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
-    .svc-list li {
-      font-size: 15px;
-      color: var(--muted);
-      padding-left: 18px;
-      position: relative;
-    }
-    .svc-list li::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 10px;
-      width: 7px;
-      height: 7px;
-      border-radius: 2px;
-      background: var(--accent);
-    }
-
-    @media (max-width: 700px) {
-      .services-grid { grid-template-columns: 1fr; }
-      .svc-list { grid-template-columns: 1fr 1fr; }
-    }
-
     /* ---- PROCESS STEPS ---- */
 
     .steps {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 24px;
-      margin-top: 44px;
+      margin-top: 32px;
     }
 
     .step {
@@ -644,44 +603,23 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 14px;
+      margin: 0 auto 14px;
     }
 
-    .step__title { font-size: 1.1rem; margin-bottom: 8px; }
-    .step__text { font-size: 14px; color: var(--muted); }
+    .step__title { font-size: 1.3rem; margin-bottom: 8px; }
+    .step__text { font-size: 16px; color: var(--muted); }
 
-    @media (max-width: 900px) { .steps { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 480px) { .steps { grid-template-columns: 1fr; } }
-
-    /* ---- SERVICE AREAS ---- */
-
-    .areas-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-top: 40px;
+    @media (max-width: 760px) {
+      /* Phones: number beside the text, so the three steps stay short */
+      .steps { grid-template-columns: 1fr; gap: 12px; }
+      .step { display: grid; grid-template-columns: 40px 1fr; column-gap: 16px; padding: 16px 18px; text-align: left; }
+      .step__num { grid-row: 1 / span 2; margin: 0; }
+      .step__title { margin-bottom: 2px; }
     }
-
-    .area-item {
-      background: var(--white);
-      border: 1px solid var(--light);
-      border-radius: var(--radius);
-      padding: 14px 18px;
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
-    .area-item svg { flex-shrink: 0; color: var(--accent); }
-
-    @media (max-width: 800px) { .areas-grid { grid-template-columns: repeat(3, 1fr); } }
-    @media (max-width: 560px) { .areas-grid { grid-template-columns: repeat(2, 1fr); } }
 
     /* ---- FAQ ---- */
 
-    .faq-list { max-width: 800px; margin: 44px auto 0; }
+    .faq-list { max-width: 800px; margin: 28px auto 0; }
 
     .faq-item {
       background: var(--white);
@@ -829,7 +767,7 @@
     <div class="hero__content">
       <span class="hero__badge">Edmonton &amp; Surrounding Areas</span>
       <h1>Brush &amp; Land Clearing<br><em>That Actually Gets Done</em></h1>
-      <p class="hero__sub">Overgrown lots, dense bush, unwanted shrubs, fallen trees — we clear it and haul every last bit away. Residential, acreage, and commercial.</p>
+      <p class="hero__sub">Yards, trails and acreages. We clear it and haul every last bit away.</p>
 
       <div class="hero__ctas">
         <a href="tel:+15875705523" class="btn btn--accent btn--lg" data-cta="hero-call">
@@ -844,7 +782,7 @@
     <div class="quote-card" id="quote">
       <div class="quote-card__head">
         <h2>Get Your Free Quote</h2>
-        <p>Takes 30 seconds. We reply same day, 7 days a week.</p>
+        <p>Takes 30 seconds. We reply the same day.</p>
       </div>
       <div class="quote-card__body">
         <form id="quoteForm" action="/api/contact" method="POST" novalidate>
@@ -858,27 +796,13 @@
               <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="780-000-0000" required>
             </div>
             <div class="form-group">
-              <label for="email">Email Address</label>
-              <input type="email" id="email" name="email" autocomplete="email" inputmode="email" placeholder="john@email.com" required>
+              <label for="email">Email <span class="opt">(optional)</span></label>
+              <input type="email" id="email" name="email" autocomplete="email" inputmode="email" placeholder="john@email.com">
             </div>
           </div>
           <div class="form-group">
-            <label for="city">City / Area <span class="opt">(optional)</span></label>
-            <input type="text" id="city" name="city" autocomplete="address-level2" placeholder="e.g. Sherwood Park, St. Albert…">
-          </div>
-          <div class="form-group">
-            <label for="property">Property Type <span class="opt">(optional)</span></label>
-            <select id="property" name="property">
-              <option value="">Select one…</option>
-              <option>Residential yard or lot</option>
-              <option>Acreage</option>
-              <option>Commercial / development site</option>
-              <option>Other</option>
-            </select>
-          </div>
-          <div class="form-group">
             <label for="message">What Needs Clearing? <span class="opt">(optional)</span></label>
-            <textarea id="message" name="message" placeholder="Rough size of the area, type of growth, anything else useful…"></textarea>
+            <textarea id="message" name="message" placeholder="Where is it, and roughly how big?"></textarea>
           </div>
 
           <!-- Ad attribution. Never rendered, never focusable — the visitor
@@ -905,20 +829,6 @@
       </div>
     </div>
 
-    <div class="hero__badges">
-      <span class="hero__badge-item">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-        Licensed &amp; Insured
-      </span>
-      <span class="hero__badge-item">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-        Free On-Site Quotes
-      </span>
-      <span class="hero__badge-item">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-        All Debris Hauled Away
-      </span>
-    </div>
 
   </div>
   <svg class="treeline" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V46L10 15L21 43L34 21L47 44L55 8L63 42L76 23L89 46L96 13L104 50L116 14L129 44L137 14L146 45L153 32L160 46L171 12L182 44L193 15L205 47L213 33L221 47L234 22L247 45L256 13L266 49L277 8L288 50L299 6L311 46L322 33L334 50L344 19L354 48L365 19L377 49L386 13L396 46L407 32L418 42L426 7L434 49L445 22L456 50L470 28L485 47L494 27L503 45L511 19L519 45L533 14L547 44L559 19L572 47L582 34L592 47L600 32L609 42L619 14L630 45L638 16L647 44L658 20L670 42L677 17L685 43L696 29L708 47L715 16L722 46L734 10L746 48L754 15L762 45L776 15L790 44L801 18L812 44L824 24L836 42L848 7L861 49L870 17L880 47L891 24L903 43L917 12L931 48L941 9L951 42L958 7L966 44L975 25L984 42L998 24L1013 45L1025 7L1037 43L1052 15L1067 48L1077 21L1087 45L1097 20L1108 48L1122 7L1137 45L1150 20L1164 45L1177 32L1191 45L1205 12L1220 42V60Z"/></svg>
@@ -929,15 +839,11 @@
   <div class="trust-bar__inner">
     <span class="trust-bar__item">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-      Residential &amp; Commercial
-    </span>
-    <span class="trust-bar__item">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
       Licensed &amp; Insured
     </span>
     <span class="trust-bar__item">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-      No Mess Left Behind
+      All Debris Hauled Away
     </span>
     <span class="trust-bar__item">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
@@ -979,17 +885,17 @@
     </div>
   </div>
   <div class="container">
-    <p class="reviews__more"><a href="https://www.google.com/maps?cid=17877124398939690631" target="_blank" rel="noopener" class="reviews__link">Read Them on Google</a><button type="button" class="reviews__pause" id="reviewsPause" hidden>Pause</button></p>
+    <p class="reviews__more"><button type="button" class="reviews__pause" id="reviewsPause" hidden>Pause</button></p>
   </div>
 </section>
 
-<!-- ── BEFORE / AFTER PROOF ───────────────────────────────────── -->
-<!-- .wipe__after photos must not be loading="lazy": they are clipped, so they would load too late. -->
+<!-- ── BEFORE / AFTER GALLERY ─────────────────────────────────── -->
+<!-- .wipe__after photos must not be loading="lazy": they are clipped, so they would load too late.
+     The field picture is tagged AI-generated: keep the heading and its caption general (not "a job we did") until Seth sends the original photos. -->
 <section class="section section--photo" id="proof">
   <div class="container text-center">
-    <span class="section__label">Our Work</span>
-    <h2 class="section__heading">Brush Jobs <em>We've Done</em></h2>
-    <p class="section__sub">Three Edmonton yards we cleared. Watch each one change.</p>
+    <span class="section__label">Before &amp; After</span>
+    <h2 class="section__heading">Yards, Trails &amp; Acreages, <em>Cleared</em></h2>
 
     <div class="wipe-grid">
       <figure class="wipe">
@@ -1001,7 +907,18 @@
             <span class="ba-tag ba-tag--after wipe__tag">After</span>
           </div>
         </div>
-        <figcaption><strong>Overgrown lot, Edmonton</strong>Shrubs past the roofline and waist-high grass, cleared back to the fence.</figcaption>
+        <figcaption><strong>Overgrown lot</strong>Cleared back to the fence.</figcaption>
+      </figure>
+      <figure class="wipe">
+        <div class="wipe__frame">
+          <img src="/images/trail-before.jpg" alt="Wooded trail blocked by fallen branches and long dead grass" width="504" height="630" loading="lazy" decoding="async">
+          <span class="ba-tag ba-tag--before">Before</span>
+          <div class="wipe__after">
+            <img src="/images/trail-after.jpg" alt="The same trail as a wide, clear path covered in wood chips" width="504" height="630" fetchpriority="low" decoding="async">
+            <span class="ba-tag ba-tag--after wipe__tag">After</span>
+          </div>
+        </div>
+        <figcaption><strong>Bush trail</strong>Deadfall out, big trees left standing.</figcaption>
       </figure>
       <figure class="wipe">
         <div class="wipe__frame">
@@ -1012,74 +929,7 @@
             <span class="ba-tag ba-tag--after wipe__tag">After</span>
           </div>
         </div>
-        <figcaption><strong>Backyard brush, Edmonton</strong>Brush, small trees and dead branches out. The whole yard is back.</figcaption>
-      </figure>
-      <figure class="wipe">
-        <div class="wipe__frame">
-          <img src="/images/garage-weeds-before.jpg" alt="Waist-high weeds between a garage and back steps in Edmonton" width="1200" height="800" loading="lazy" decoding="async">
-          <span class="ba-tag ba-tag--before">Before</span>
-          <div class="wipe__after">
-            <img src="/images/garage-weeds-after.jpg" alt="The same area after TCR cleared the weeds down to bare soil" width="1200" height="800" fetchpriority="low" decoding="async">
-            <span class="ba-tag ba-tag--after wipe__tag">After</span>
-          </div>
-        </div>
-        <figcaption><strong>Weeds behind a garage, Edmonton</strong>Waist-high weeds, cleared right down to bare soil.</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<!-- ── PROCESS ────────────────────────────────────────────────── -->
-<section class="section" id="process">
-  <div class="container">
-    <span class="section__label">Our Process</span>
-    <h2 class="section__heading">How It <em>Works</em></h2>
-    <p class="section__sub">Four straightforward steps from first call to clean, usable land.</p>
-
-    <div class="steps">
-      <div class="step">
-        <div class="step__num">1</div>
-        <h3 class="step__title">Free Quote</h3>
-        <p class="step__text">Call or fill in the form. Describe your site or send photos and we'll give you a straight price.</p>
-      </div>
-      <div class="step">
-        <div class="step__num">2</div>
-        <h3 class="step__title">On-Site Look</h3>
-        <p class="step__text">We check access, growth density, and pick the right equipment for the job.</p>
-      </div>
-      <div class="step">
-        <div class="step__num">3</div>
-        <h3 class="step__title">We Clear It</h3>
-        <p class="step__text">Brush, shrubs, trees, and overgrowth cut, mulched, or removed — efficiently and thoroughly.</p>
-      </div>
-      <div class="step">
-        <div class="step__num">4</div>
-        <h3 class="step__title">Clean Site</h3>
-        <p class="step__text">All debris hauled away. You get clean, usable land ready for whatever comes next.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── TRAILS & ACREAGES ──────────────────────────────────────── -->
-<!-- The field picture is tagged AI-generated: keep its caption general, not as a TCR job, until Seth sends the original photos. -->
-<section class="section section--photo" id="acreage">
-  <div class="container text-center">
-    <span class="section__label">Trails &amp; Acreages</span>
-    <h2 class="section__heading">Picture Your Land <em>Cleared</em></h2>
-    <p class="section__sub">The kind of change clearing can make on a bush trail or the edge of a field.</p>
-
-    <div class="wipe-grid wipe-grid--two">
-      <figure class="wipe">
-        <div class="wipe__frame">
-          <img src="/images/trail-before.jpg" alt="Wooded trail blocked by fallen branches and long dead grass" width="504" height="630" loading="lazy" decoding="async">
-          <span class="ba-tag ba-tag--before">Before</span>
-          <div class="wipe__after">
-            <img src="/images/trail-after.jpg" alt="The same trail as a wide, clear path covered in wood chips" width="504" height="630" fetchpriority="low" decoding="async">
-            <span class="ba-tag ba-tag--after wipe__tag">After</span>
-          </div>
-        </div>
-        <figcaption><strong>Bush trail</strong>Deadfall and undergrowth opened up into a wide path.</figcaption>
+        <figcaption><strong>Backyard brush</strong>The whole yard is back.</figcaption>
       </figure>
       <figure class="wipe">
         <div class="wipe__frame">
@@ -1090,68 +940,51 @@
             <span class="ba-tag ba-tag--after wipe__tag">After</span>
           </div>
         </div>
-        <figcaption><strong>Field edge</strong>Thick brush taken back to open ground beside the trees.</figcaption>
+        <figcaption><strong>Field edge</strong>The kind of change clearing can make on open land.</figcaption>
+      </figure>
+      <figure class="wipe">
+        <div class="wipe__frame">
+          <img src="/images/garage-weeds-before.jpg" alt="Waist-high weeds between a garage and back steps in Edmonton" width="1200" height="800" loading="lazy" decoding="async">
+          <span class="ba-tag ba-tag--before">Before</span>
+          <div class="wipe__after">
+            <img src="/images/garage-weeds-after.jpg" alt="The same area after TCR cleared the weeds down to bare soil" width="1200" height="800" fetchpriority="low" decoding="async">
+            <span class="ba-tag ba-tag--after wipe__tag">After</span>
+          </div>
+        </div>
+        <figcaption><strong>Waist-high weeds</strong>Down to bare soil.</figcaption>
       </figure>
     </div>
-  </div>
-</section>
 
-<!-- ── SERVICES ───────────────────────────────────────────────── -->
-<section class="section section--light" id="services">
-  <div class="container">
-    <span class="section__label">What We Clear</span>
-    <h2 class="section__heading">From <em>Backyards</em> to Acreages</h2>
-    <p class="section__sub">Small residential lot or large commercial property — we bring the right equipment for the job.</p>
-
-    <div class="services-grid">
-      <div class="service-card">
-        <h3>Residential Clearing</h3>
-        <p>Reclaim your yard, prep your lot for construction, or clear out years of overgrowth.</p>
-        <ul class="svc-list">
-          <li>Overgrown backyards</li>
-          <li>Shrub &amp; bush removal</li>
-          <li>Small tree removal</li>
-          <li>Invasive species</li>
-          <li>Lot preparation</li>
-          <li>Hedge clearing</li>
-        </ul>
-      </div>
-      <div class="service-card">
-        <h3>Commercial &amp; Acreage</h3>
-        <p>Large-scale land clearing for developers, farmers, and commercial property owners.</p>
-        <ul class="svc-list">
-          <li>Acreage clearing</li>
-          <li>Development site prep</li>
-          <li>Windrow removal</li>
-          <li>Dense bush clearing</li>
-          <li>Right-of-way clearing</li>
-          <li>Full debris haul-away</li>
-        </ul>
-      </div>
+    <div class="cta-row">
+      <a href="#quote" class="btn btn--accent btn--lg">Get My Free Quote</a>
+      <a href="tel:+15875705523" class="btn btn--outline btn--lg" data-cta="proof-call">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Call 587-570-5523
+      </a>
     </div>
   </div>
 </section>
 
-<!-- ── SERVICE AREAS ──────────────────────────────────────────── -->
-<section class="section" id="areas">
-  <div class="container">
-    <span class="section__label">Where We Work</span>
-    <h2 class="section__heading">Serving <em>Greater Edmonton</em></h2>
-    <p class="section__sub">Not sure if you're in range? Give us a call — we travel.</p>
-
-    <div class="areas-grid">
-      <div class="area-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Edmonton</div>
-      <div class="area-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Sherwood Park</div>
-      <div class="area-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>St. Albert</div>
-      <div class="area-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Spruce Grove</div>
-      <div class="area-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Leduc</div>
-      <div class="area-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Fort Saskatchewan</div>
-      <div class="area-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Beaumont</div>
-      <div class="area-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Stony Plain</div>
-      <div class="area-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Morinville</div>
-      <div class="area-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Devon</div>
-      <div class="area-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Wetaskiwin</div>
-      <div class="area-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Camrose</div>
+<!-- ── HOW IT WORKS ───────────────────────────────────────────── -->
+<section class="section" id="process">
+  <div class="container text-center">
+    <h2 class="section__heading">How It <em>Works</em></h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step__num">1</div>
+        <h3 class="step__title">Tell Us About It</h3>
+        <p class="step__text">Call or send the form. It takes 30 seconds.</p>
+      </div>
+      <div class="step">
+        <div class="step__num">2</div>
+        <h3 class="step__title">Get a Firm Price</h3>
+        <p class="step__text">We take a look and give you a price and a date.</p>
+      </div>
+      <div class="step">
+        <div class="step__num">3</div>
+        <h3 class="step__title">We Clear It</h3>
+        <p class="step__text">Brush cut and every bit of debris hauled away.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -1159,45 +992,30 @@
 <!-- ── FAQ ────────────────────────────────────────────────────── -->
 <section class="section section--light" id="faq">
   <div class="container text-center">
-    <span class="section__label">FAQ</span>
     <h2 class="section__heading">Common <em>Questions</em></h2>
   </div>
   <div class="container">
     <div class="faq-list">
       <div class="faq-item">
         <button class="faq-question" aria-expanded="false">
-          How do I get a quote for brush removal?
-          <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="faq-answer"><p>Give us a call or fill in the form above. Send photos of your site if you have them — we'll assess the size of the area, density of growth, and any access challenges to give you a fair price.</p></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-question" aria-expanded="false">
           Do you remove the brush or just cut it down?
           <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
-        <div class="faq-answer"><p>We fully remove and haul away all debris. We don't leave piles of brush behind for you to deal with — the job isn't done until the site is clean.</p></div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-question" aria-expanded="false">
-          Can you handle large acreages, or just small yards?
-          <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="faq-answer"><p>Both. We have equipment suited for small residential lots as well as large-scale acreage and commercial clearing jobs.</p></div>
+        <div class="faq-answer"><p>We haul it all away. No piles left behind for you to deal with.</p></div>
       </div>
       <div class="faq-item">
         <button class="faq-question" aria-expanded="false">
           Do you remove stumps as well?
           <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
-        <div class="faq-answer"><p>Yes — stump removal can be included depending on the size and number. Let us know what you're working with and we'll factor it into the quote.</p></div>
+        <div class="faq-answer"><p>Yes, depending on the size and number. Tell us what you have and we'll include it in the quote.</p></div>
       </div>
       <div class="faq-item">
         <button class="faq-question" aria-expanded="false">
           How soon can you start?
           <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
-        <div class="faq-answer"><p>It depends on the season and our current schedule, but we respond to every quote request the same day, 7 days a week. Call us and we'll give you a realistic timeline up front.</p></div>
+        <div class="faq-answer"><p>It depends on the season and our schedule. We answer every request the same day and give you a realistic date up front.</p></div>
       </div>
       <div class="faq-item">
         <button class="faq-question" aria-expanded="false">
@@ -1214,7 +1032,7 @@
 <section class="cta-band">
   <div class="container">
     <h2>Ready to Clear That Land?</h2>
-    <p>Call today for a free quote. We'll assess your site and give you a firm price and timeline — no runaround.</p>
+    <p>Free quote, firm price, and a reply the same day.</p>
     <div class="cta-band__btns">
       <a href="tel:+15875705523" class="btn btn--white btn--lg" data-cta="footer-call">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
@@ -1373,11 +1191,11 @@
     const phone = form.phone.value.trim();
     const email = form.email.value.trim();
 
-    if (!name || !phone || !email) {
-      alert('Please enter your name, phone number, and email so we can get back to you.');
+    if (!name || !phone) {
+      alert('Please enter your name and phone number so we can get back to you.');
       return;
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       alert('That email address doesn\'t look right — please check it.');
       form.email.focus();
       return;
